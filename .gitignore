@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+alerts.jsonl
+baseline.json
+*.html
+!report_template.html
+.env
+*.key

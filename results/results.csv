@@ -1,0 +1,15 @@
+id,description,attack,packets,tofu_detected,tofu_packets_to_detect,tofu_latency_s,tofu_max_severity,tofu_rules,tofu_alerts,trusted_detected,trusted_packets_to_detect,trusted_latency_s,trusted_max_severity,trusted_rules,trusted_alerts
+N1_normal_traffic,"12 hosts + gateway, 1200+ normal ARP packets",False,1296,False,,,,,0,False,,,,,0
+N2_gratuitous_and_probe,ARP probe + gratuitous ARP from a normal host (same MAC),False,98,False,,,,,0,False,,,,,0
+N3_host_reboot_same_mac,"host asks again after reboot, same MAC",False,100,False,,,,,0,False,,,,,0
+N4_dhcp_new_ip_same_mac,"host gets a second IP from DHCP, same MAC",False,100,False,,,,,0,False,,,,,0
+B1_legit_nic_replacement,"KNOWN FALSE POSITIVE: network card replaced, IP now has a new MAC",False,98,True,,,HIGH,IP_MAC_CHANGED,1,True,,,HIGH,IP_MAC_CHANGED,1
+A1_poison_victim,attacker tells victim: gateway is at attacker MAC (every 2 s),True,106,True,1,0.0,HIGH,IP_MAC_CHANGED+UNSOLICITED_REPLY,2,True,1,0.0,CRITICAL,TRUSTED_BINDING_VIOLATED+UNSOLICITED_REPLY,2
+A2_poison_gateway,attacker tells gateway: victim is at attacker MAC,True,106,True,1,0.0,HIGH,IP_MAC_CHANGED+UNSOLICITED_REPLY,2,True,1,0.0,HIGH,IP_MAC_CHANGED+UNSOLICITED_REPLY,2
+A3_two_way_mitm,full MITM: both victim and gateway are poisoned,True,116,True,1,0.0,HIGH,IP_MAC_CHANGED+UNSOLICITED_REPLY,4,True,1,0.0,CRITICAL,IP_MAC_CHANGED+TRUSTED_BINDING_VIOLATED+UNSOLICITED_REPLY,4
+A4_spoofed_requests,attacker poisons with forged ARP requests (ettercap style),True,106,True,1,0.0,HIGH,IP_MAC_CHANGED,1,True,1,0.0,CRITICAL,TRUSTED_BINDING_VIOLATED,1
+A5_one_mac_many_ips,one MAC claims 8 new IP addresses,True,104,True,1,0.0,MEDIUM,MAC_MANY_IPS+UNSOLICITED_REPLY,13,True,1,0.0,MEDIUM,MAC_MANY_IPS+UNSOLICITED_REPLY,13
+A6_reply_flood,120 forged replies in 2.4 seconds,True,216,True,1,0.0,HIGH,ARP_REPLY_BURST+IP_MAC_CHANGED+UNSOLICITED_REPLY,3,True,1,0.0,CRITICAL,ARP_REPLY_BURST+TRUSTED_BINDING_VIOLATED+UNSOLICITED_REPLY,3
+A7_ethernet_mismatch,Ethernet source MAC differs from ARP sender MAC,True,97,True,1,0.0,HIGH,ETH_ARP_MISMATCH+IP_MAC_CHANGED+UNSOLICITED_REPLY,3,True,1,0.0,CRITICAL,ETH_ARP_MISMATCH+TRUSTED_BINDING_VIOLATED+UNSOLICITED_REPLY,3
+A8_poison_before_start,detector starts AFTER the attack began (no baseline),True,10,True,1,0.0,LOW,UNSOLICITED_REPLY,1,True,1,0.0,CRITICAL,TRUSTED_BINDING_VIOLATED+UNSOLICITED_REPLY,2
+A9_race_reply,attacker answers a real request faster than the gateway,True,111,True,2,0.0,HIGH,IP_MAC_CHANGED,2,True,2,0.0,CRITICAL,TRUSTED_BINDING_VIOLATED,2

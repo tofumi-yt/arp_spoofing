@@ -1,0 +1,114 @@
+[
+  {
+    "name": "N1_normal_traffic",
+    "file": "results/pcaps/N1_normal_traffic.pcap",
+    "is_attack": false,
+    "attack_start": null,
+    "description": "12 hosts + gateway, 1200+ normal ARP packets",
+    "packets": 1296
+  },
+  {
+    "name": "N2_gratuitous_and_probe",
+    "file": "results/pcaps/N2_gratuitous_and_probe.pcap",
+    "is_attack": false,
+    "attack_start": null,
+    "description": "ARP probe + gratuitous ARP from a normal host (same MAC)",
+    "packets": 98
+  },
+  {
+    "name": "N3_host_reboot_same_mac",
+    "file": "results/pcaps/N3_host_reboot_same_mac.pcap",
+    "is_attack": false,
+    "attack_start": null,
+    "description": "host asks again after reboot, same MAC",
+    "packets": 100
+  },
+  {
+    "name": "N4_dhcp_new_ip_same_mac",
+    "file": "results/pcaps/N4_dhcp_new_ip_same_mac.pcap",
+    "is_attack": false,
+    "attack_start": null,
+    "description": "host gets a second IP from DHCP, same MAC",
+    "packets": 100
+  },
+  {
+    "name": "B1_legit_nic_replacement",
+    "file": "results/pcaps/B1_legit_nic_replacement.pcap",
+    "is_attack": false,
+    "attack_start": null,
+    "description": "KNOWN FALSE POSITIVE: network card replaced, IP now has a new MAC",
+    "packets": 98
+  },
+  {
+    "name": "A1_poison_victim",
+    "file": "results/pcaps/A1_poison_victim.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "attacker tells victim: gateway is at attacker MAC (every 2 s)",
+    "packets": 106
+  },
+  {
+    "name": "A2_poison_gateway",
+    "file": "results/pcaps/A2_poison_gateway.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "attacker tells gateway: victim is at attacker MAC",
+    "packets": 106
+  },
+  {
+    "name": "A3_two_way_mitm",
+    "file": "results/pcaps/A3_two_way_mitm.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "full MITM: both victim and gateway are poisoned",
+    "packets": 116
+  },
+  {
+    "name": "A4_spoofed_requests",
+    "file": "results/pcaps/A4_spoofed_requests.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "attacker poisons with forged ARP requests (ettercap style)",
+    "packets": 106
+  },
+  {
+    "name": "A5_one_mac_many_ips",
+    "file": "results/pcaps/A5_one_mac_many_ips.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "one MAC claims 8 new IP addresses",
+    "packets": 104
+  },
+  {
+    "name": "A6_reply_flood",
+    "file": "results/pcaps/A6_reply_flood.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "120 forged replies in 2.4 seconds",
+    "packets": 216
+  },
+  {
+    "name": "A7_ethernet_mismatch",
+    "file": "results/pcaps/A7_ethernet_mismatch.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "Ethernet source MAC differs from ARP sender MAC",
+    "packets": 97
+  },
+  {
+    "name": "A8_poison_before_start",
+    "file": "results/pcaps/A8_poison_before_start.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "detector starts AFTER the attack began (no baseline)",
+    "packets": 10
+  },
+  {
+    "name": "A9_race_reply",
+    "file": "results/pcaps/A9_race_reply.pcap",
+    "is_attack": true,
+    "attack_start": 1800000100.0,
+    "description": "attacker answers a real request faster than the gateway",
+    "packets": 111
+  }
+]

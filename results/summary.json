@@ -1,0 +1,24 @@
+{
+  "machine": "Linux 6.18.44-fc-v2836, Python 3.12.3",
+  "tofu": {
+    "attack_scenarios": 9,
+    "detected": 9,
+    "detection_rate": 1.0,
+    "benign_scenarios": 5,
+    "false_positive_scenarios": 1,
+    "false_positive_rate": 0.2,
+    "precision": 0.9
+  },
+  "trusted": {
+    "attack_scenarios": 9,
+    "detected": 9,
+    "detection_rate": 1.0,
+    "benign_scenarios": 5,
+    "false_positive_scenarios": 1,
+    "false_positive_rate": 0.2,
+    "precision": 0.9
+  },
+  "throughput_packets_per_s_full_pipeline": 7277,
+  "throughput_packets_per_s_detector_only": 245361,
+  "detector_time_per_packet_us": 4.08
+}
